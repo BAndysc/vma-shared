@@ -33,23 +33,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install dependencies (Linux)
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt update
-          sudo apt install -y cmake ninja-build libvulkan-dev
-
-      - name: Install Vulkan SDK (Windows)
-        if: runner.os == 'Windows'
-        uses: humbletim/setup-vulkan-sdk@v1
-        with:
-          vulkan-version: latest
-
-      - name: Install Vulkan SDK (macOS)
-        if: runner.os == 'macOS'
-        run: |
-          brew install vulkan-headers
-
       - name: Configure
         run: >
             cmake -S . -B build
