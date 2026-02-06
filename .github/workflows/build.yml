@@ -52,7 +52,19 @@ jobs:
 
       - name: Build
         run: cmake --build build --config Release
-
+        
+      - name: Package artifacts
+        shell: bash
+        run: |
+          mkdir package
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            cp build/**/*.dll package/
+            7z a vma-${{ matrix.platform }}-${{ matrix.arch }}.zip package/*
+          else
+            cp build/**/*vma.* package/
+            tar -czf vma-${{ matrix.platform }}-${{ matrix.arch }}.tar.gz -C package .
+          fi
+          
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
@@ -80,7 +92,7 @@ jobs:
           tag_name: commit-${{ github.sha }}
           name: Commit ${{ github.sha }}
           body: |
-            Automated VMA native build.
+            Automated VMA build.
 
             Commit: ${{ github.sha }}
           files: artifacts/**/*
