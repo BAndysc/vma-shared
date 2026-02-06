@@ -63,9 +63,9 @@ jobs:
           else
             cp build/**/*vma.* ./package/
             tar -czf vma-${{ matrix.platform }}-${{ matrix.arch }}.tar.gz -C package .
-          fi
-          
-      - name: Upload artifact
+          fi      
+             
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: vma-${{ matrix.platform }}-${{ matrix.arch }}
