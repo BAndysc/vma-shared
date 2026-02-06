@@ -16,7 +16,7 @@ FetchContent_MakeAvailable(VulkanHeaders)
 FetchContent_Declare(
     VMA
     GIT_REPOSITORY https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator.git
-    GIT_TAG v3.1.0
+    GIT_TAG v3.3.0
 )
 FetchContent_MakeAvailable(VMA)
 add_library(vma SHARED
@@ -36,6 +36,7 @@ target_compile_definitions(vma
         VMA_ENABLE_VULKAN_1_1
         VMA_ENABLE_VULKAN_1_2
         VMA_ENABLE_VULKAN_1_3
+        VMA_ENABLE_VULKAN_1_4
 )
 
 set_target_properties(vma PROPERTIES
