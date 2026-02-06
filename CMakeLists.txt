@@ -22,7 +22,7 @@ target_include_directories(vma
         ${vma_SOURCE_DIR}/include
 )
 
-find_package(Vulkan REQUIRED COMPONENTS Headers)
+find_package(Vulkan REQUIRED)
 
 target_link_libraries(vma
     PRIVATE Vulkan::Headers
