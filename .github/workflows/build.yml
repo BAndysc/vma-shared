@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     strategy:
@@ -11,22 +14,30 @@ jobs:
       matrix:
         include:
           - os: windows-latest
+            platform: win
             arch: x86
             cmake_arch: Win32
           - os: windows-latest
+            platform: win
             arch: x64
-            cmake_arch: x64          
+            cmake_arch: x64
           - os: windows-11-arm
+            platform: win
             arch: arm64
             cmake_arch: arm64
           - os: ubuntu-latest
+            platform: linux
             arch: x64
           - os: ubuntu-24.04-arm
+            platform: linux
             arch: arm64
           - os: macos-15-intel
+            platform: macos
             arch: x64
           - os: macos-latest
+            platform: macos
             arch: arm64
+
 
     runs-on: ${{ matrix.os }}
 
@@ -35,9 +46,9 @@ jobs:
 
       - name: Configure
         run: >
-            cmake -S . -B build
-            -DCMAKE_BUILD_TYPE=Release
-            ${{ runner.os == 'Windows' && format('-A {0}', matrix.cmake_arch) || '' }}
+          cmake -S . -B build
+          -DCMAKE_BUILD_TYPE=Release
+          ${{ runner.os == 'Windows' && format('-A {0}', matrix.cmake_arch) || '' }}
 
       - name: Build
         run: cmake --build build --config Release
@@ -50,3 +61,28 @@ jobs:
             build/**/*.dll
             build/**/*.so
             build/**/*.dylib
+
+  release:
+    name: Create GitHub Release
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Create or update release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: commit-${{ github.sha }}
+          name: Commit ${{ github.sha }}
+          body: |
+            Automated VMA native build.
+
+            Commit: ${{ github.sha }}
+          files: artifacts/**/*
+          draft: false
+          prerelease: false
