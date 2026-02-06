@@ -58,21 +58,20 @@ jobs:
         run: |
           mkdir package
           if [[ "$RUNNER_OS" == "Windows" ]]; then
-            cp build/**/*.dll package/
+            cp build/**/*.dll ./package/
             7z a vma-${{ matrix.platform }}-${{ matrix.arch }}.zip package/*
           else
-            cp build/**/*vma.* package/
+            cp build/**/*vma.* ./package/
             tar -czf vma-${{ matrix.platform }}-${{ matrix.arch }}.tar.gz -C package .
           fi
           
-      - name: Upload artifact
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: vma-${{ runner.os }}-${{ matrix.arch }}
+          name: vma-${{ matrix.platform }}-${{ matrix.arch }}
           path: |
-            build/**/*.dll
-            build/**/*.so
-            build/**/*.dylib
+            vma-${{ matrix.platform }}-${{ matrix.arch }}.*
+
 
   release:
     name: Create GitHub Release
