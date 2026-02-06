@@ -18,7 +18,7 @@ FetchContent_Declare(
     GIT_REPOSITORY https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator.git
     GIT_TAG v3.1.0
 )
-FetchContent_Populate(VMA)
+FetchContent_MakeAvailable(VMA)
 add_library(vma SHARED
     vma_c_api.cpp
 )
