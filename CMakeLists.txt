@@ -22,7 +22,7 @@ target_include_directories(vma
         ${vma_SOURCE_DIR}/include
 )
 
-find_package(Vulkan REQUIRED)
+find_package(Vulkan REQUIRED COMPONENTS Headers)
 
 target_link_libraries(vma
     PRIVATE Vulkan::Headers
@@ -37,6 +37,7 @@ target_compile_definitions(vma
         VMA_ENABLE_VULKAN_1_1
         VMA_ENABLE_VULKAN_1_2
         VMA_ENABLE_VULKAN_1_3
+		VMA_ENABLE_VULKAN_1_4
 )
 
 if (WIN32)
