@@ -45,12 +45,12 @@ jobs:
       - name: Install Vulkan SDK (macOS)
         if: runner.os == 'macOS'
         run: |
-          brew install molten-vk
+          brew install vulkan-headers
 
       - name: Configure
-        run: |
-          cmake -S . -B build \
-            -DCMAKE_BUILD_TYPE=Release \
+        run: >
+            cmake -S . -B build
+            -DCMAKE_BUILD_TYPE=Release
             ${{ runner.os == 'Windows' && format('-A {0}', matrix.cmake_arch) || '' }}
 
       - name: Build
