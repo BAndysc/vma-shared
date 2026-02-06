@@ -7,12 +7,18 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 include(FetchContent)
 
 FetchContent_Declare(
+    VulkanHeaders
+    GIT_REPOSITORY https://github.com/KhronosGroup/Vulkan-Headers.git
+    GIT_TAG v1.4.335
+)
+FetchContent_MakeAvailable(VulkanHeaders)
+
+FetchContent_Declare(
     VMA
     GIT_REPOSITORY https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator.git
     GIT_TAG v3.1.0
 )
-FetchContent_MakeAvailable(VMA)
-
+FetchContent_Populate(VMA)
 add_library(vma SHARED
     vma_c_api.cpp
 )
@@ -20,32 +26,20 @@ add_library(vma SHARED
 target_include_directories(vma
     PUBLIC
         ${vma_SOURCE_DIR}/include
+        ${vulkanheaders_SOURCE_DIR}/include
 )
-
-find_package(Vulkan REQUIRED)
-
-target_link_libraries(vma
-    PRIVATE Vulkan::Headers
-)
-
 
 target_compile_definitions(vma
     PRIVATE
-        VMA_IMPLEMENTATION
         VMA_STATIC_VULKAN_FUNCTIONS=0
         VMA_DYNAMIC_VULKAN_FUNCTIONS=1
         VMA_ENABLE_VULKAN_1_1
         VMA_ENABLE_VULKAN_1_2
         VMA_ENABLE_VULKAN_1_3
-		VMA_ENABLE_VULKAN_1_4
 )
 
-if (WIN32)
-    target_compile_definitions(vma PRIVATE VMA_DLL_EXPORT)
-endif()
-
 set_target_properties(vma PROPERTIES
-    OUTPUT_NAME "vma"
+    C_VISIBILITY_PRESET hidden
     CXX_VISIBILITY_PRESET hidden
     VISIBILITY_INLINES_HIDDEN YES
 )
