@@ -29,11 +29,19 @@ target_include_directories(vma
         ${vulkanheaders_SOURCE_DIR}/include
 )
 
+if (WIN32)
+    # Export symbols when building the DLL
+    set(VMA_CALL_PRE "__declspec(dllexport)")
+else()
+    # Visibility for ELF / Mach-O
+    set(VMA_CALL_PRE "__attribute__((visibility(\"default\")))")
+endif()
+
 target_compile_definitions(vma
     PRIVATE
         VMA_STATIC_VULKAN_FUNCTIONS=0
         VMA_DYNAMIC_VULKAN_FUNCTIONS=1
-		VMA_CALL_PRE=__declspec(dllexport)
+		VMA_CALL_PRE=${VMA_CALL_PRE}
         VMA_ENABLE_VULKAN_1_1
         VMA_ENABLE_VULKAN_1_2
         VMA_ENABLE_VULKAN_1_3
