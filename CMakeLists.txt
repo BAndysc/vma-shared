@@ -32,11 +32,13 @@ target_include_directories(vma
 if (WIN32)
     # Export symbols when building the DLL
     set(VMA_CALL_PRE "__declspec(dllexport)")
+	set(VMA_CALL_POST "__cdecl")
 else()
     # Visibility for ELF / Mach-O
     set(VMA_CALL_PRE "__attribute__((visibility(\"default\")))")
+	set(VMA_CALL_POST "")
 endif()
-set(VMA_CALL_POST "__cdecl")
+
 
 target_compile_definitions(vma
     PRIVATE
