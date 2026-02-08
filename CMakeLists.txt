@@ -36,12 +36,14 @@ else()
     # Visibility for ELF / Mach-O
     set(VMA_CALL_PRE "__attribute__((visibility(\"default\")))")
 endif()
+set(VMA_CALL_POST "__cdecl")
 
 target_compile_definitions(vma
     PRIVATE
         VMA_STATIC_VULKAN_FUNCTIONS=0
         VMA_DYNAMIC_VULKAN_FUNCTIONS=1
 		VMA_CALL_PRE=${VMA_CALL_PRE}
+		VMA_CALL_POST=${VMA_CALL_POST}
         VMA_ENABLE_VULKAN_1_1
         VMA_ENABLE_VULKAN_1_2
         VMA_ENABLE_VULKAN_1_3
