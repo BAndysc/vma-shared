@@ -2,4 +2,5 @@
 #define VMA_DEBUG_DETECT_CORRUPTION 1
 #define VMA_DEBUG_INITIALIZE_ALLOCATIONS 1
 #define VMA_IMPLEMENTATION
+#define TEST
 #include "vk_mem_alloc.h"
